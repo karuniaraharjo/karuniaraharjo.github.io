@@ -22,7 +22,7 @@ Portfolio publik dan portal /admin berbasis Next.js, dengan Supabase Auth, Postg
 
 ## Rilis ke Vercel
 
-Produksi: https://karunia-portfolio.vercel.app. Deployment saat ini dibuat melalui CLI. Untuk merilis perubahan kode berikutnya dari workspace yang sudah terhubung, jalankan `npx vercel deploy --prod --archive=tgz`.
+Produksi: https://karunia-portfolio.vercel.app. Vercel mengikuti branch `portfolio-next` pada repositori GitHub. Push ke branch itu memicu build produksi. Branch `main` dipakai oleh situs lama di GitHub Pages. Perubahan konten dari portal admin langsung dipublikasikan melalui Supabase.
 
 Impor repositori ke Vercel dengan preset Next.js dan Node.js 22. Isi dua variabel dari .env.example pada lingkungan Production. Jalankan deploy setelah migrasi Supabase berhasil. Atur Site URL di Supabase Authentication ke alamat produksi dan tambahkan URL produksi yang diakhiri /admin ke Redirect URLs agar tautan pengaturan ulang kata sandi bekerja. Ganti DNS domain lama melalui Settings > Domains hanya jika Anda ingin memakai domain lama di Vercel.
 
