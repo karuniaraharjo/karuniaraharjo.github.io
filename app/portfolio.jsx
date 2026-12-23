@@ -3,6 +3,7 @@ import { safeUrl } from "../lib/urls";
 import { publicLabels } from "../lib/translations";
 import ExpandableGrid from "./expandable-grid";
 
+const projectStoryFields = ["problem", "solution", "result"];
 const contactIcons = { email: Mail, github: CodeXml, instagram: Camera, linkedin: BriefcaseBusiness };
 
 function Image({ source, alt = "", className, eager = false, resolveMedia }) {
@@ -36,6 +37,11 @@ export default function Portfolio({ document, resolveMedia, preview = false, lan
         <div className="project-copy">
           <h3>{item.title}</h3>
           <p>{item.description}</p>
+          {projectStoryFields.some((field) => item[field]?.trim()) && <dl className="project-story">
+            {projectStoryFields.filter((field) => item[field]?.trim()).map((field) => (
+              <div key={field}><dt>{labels[field]}</dt><dd>{item[field]}</dd></div>
+            ))}
+          </dl>}
           {item.detail && <ul className="tech">{item.detail.split(",").map((label, index) => <li key={index}>{label.trim()}</li>)}</ul>}
           <div className="project-links">
             <Link url={item.url}>{labels.demo} <ArrowUpRight size={16} /></Link>

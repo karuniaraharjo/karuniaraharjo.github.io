@@ -16,7 +16,7 @@ const fields = {
   profile: [["name", "Nama", "required"], ["role", "Peran"], ["intro", "Ringkasan", "textarea"], ["bio", "Tentang", "textarea"], ["image", "Foto profil", "media"], ["alt", "Teks alternatif foto"], ["primaryLabel", "Label tombol proyek"], ["secondaryLabel", "Label tombol kontak"]],
   settings: [["brand", "Teks logo", "required"], ["title", "Judul halaman", "required"], ["description", "Deskripsi SEO", "textarea"], ["favicon", "Favicon", "media"], ["footer", "Teks footer"], ["contactIntro", "Pengantar kontak", "textarea"]],
   sections: [["title", "Judul", "required"]],
-  projects: [["title", "Nama proyek", "required"], ["description", "Deskripsi", "textarea"], ["detail", "Teknologi (pisahkan dengan koma)"], ["url", "Tautan demo", "link"], ["secondaryUrl", "Tautan repositori", "link"], ["image", "Gambar", "media"], ["alt", "Teks alternatif gambar"]],
+  projects: [["title", "Nama proyek", "required"], ["description", "Deskripsi", "textarea"], ["problem", "Masalah", "textarea"], ["solution", "Solusi", "textarea"], ["result", "Hasil", "textarea"], ["detail", "Teknologi (pisahkan dengan koma)"], ["url", "Tautan demo", "link"], ["secondaryUrl", "Tautan repositori", "link"], ["image", "Gambar", "media"], ["alt", "Teks alternatif gambar"]],
   education: [["title", "Institusi", "required"], ["description", "Program"], ["detail", "Periode"]],
   categories: [["title", "Nama kategori", "required"]],
   skills: [["title", "Nama skill", "required"], ["category", "Kategori", "category"], ["image", "Ikon", "media"], ["alt", "Teks alternatif ikon"]],

@@ -128,3 +128,6 @@ svg { flex-shrink: 0; }
 .preview-language { display: flex; align-items: center; gap: 10px; }
 .preview-language select { padding: 7px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
 .section-toggle { margin-top: 20px; }
+.project-story { display: grid; gap: 12px; margin: 16px 0 0; }
+.project-story dt { font-weight: 650; }
+.project-story dd { margin: 3px 0 0; color: var(--muted); line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
