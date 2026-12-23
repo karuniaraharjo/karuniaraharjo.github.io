@@ -1,0 +1,281 @@
+{
+  "profile": {
+    "name": "Karunia Raharjo",
+    "role": "Software Engineer & Graphic Designer",
+    "intro": "Mahasiswa Informatika yang tertarik pada pengembangan web, AI, dan desain grafis.",
+    "bio": "Saya adalah mahasiswa Informatika UIN K.H Abdurrahman Wachid yang tertarik dengan pemrograman dan Artificial Intelligence. Dengan pengetahuan di bidang HTML, CSS, JavaScript, dan PHP, saya bertujuan untuk menjadi seorang pengembang yang unggul di bidang teknologi dengan fokus pada pengembangan kecerdasan buatan dan solusi berbasis web. Selain itu, saya juga memiliki minat dalam desain grafis untuk menciptakan antarmuka pengguna yang menarik dan intuitif.",
+    "image": "/image/foto.jpg",
+    "alt": "Foto Karunia Raharjo",
+    "primaryLabel": "Lihat Proyek",
+    "secondaryLabel": "Hubungi Saya"
+  },
+  "settings": {
+    "brand": "KR.",
+    "title": "Karunia Raharjo | Portfolio",
+    "description": "Portfolio Karunia Raharjo, mahasiswa Informatika dengan minat pada pengembangan web, AI, dan desain grafis.",
+    "favicon": "/image/icon-runz-project.png",
+    "footer": "Karunia Raharjo",
+    "contactIntro": "Hubungi saya melalui email atau temukan saya di media sosial."
+  },
+  "sections": [
+    {
+      "id": "projects",
+      "title": "Proyek",
+      "visible": true
+    },
+    {
+      "id": "about",
+      "title": "Tentang",
+      "visible": true
+    },
+    {
+      "id": "education",
+      "title": "Pendidikan",
+      "visible": true
+    },
+    {
+      "id": "skills",
+      "title": "Keahlian",
+      "visible": true
+    },
+    {
+      "id": "certificates",
+      "title": "Sertifikat",
+      "visible": true
+    },
+    {
+      "id": "contacts",
+      "title": "Kontak",
+      "visible": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "portfolio",
+      "title": "Personal Website",
+      "description": "Portfolio pribadi untuk menampilkan profil, pendidikan, keahlian, dan sertifikasi.",
+      "detail": "Next.js, Supabase",
+      "url": "",
+      "secondaryUrl": "https://github.com/Runsz/Personal-Website",
+      "image": "",
+      "alt": "",
+      "visible": true
+    }
+  ],
+  "education": [
+    {
+      "id": "uin",
+      "title": "UIN K.H. Abdurrahman Wahid Pekalongan",
+      "description": "Informatika",
+      "detail": "Agustus 2024 ? Sekarang",
+      "visible": true
+    },
+    {
+      "id": "smk",
+      "title": "SMK N 1 Kandeman",
+      "description": "Software Engineering",
+      "detail": "Juli 2021 ? Mei 2024",
+      "visible": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "language",
+      "title": "Bahasa & Dasar Web"
+    },
+    {
+      "id": "framework",
+      "title": "Framework & Library"
+    },
+    {
+      "id": "design",
+      "title": "Desain"
+    }
+  ],
+  "skills": [
+    {
+      "id": "html",
+      "title": "HTML",
+      "category": "language",
+      "image": "/image/skills/html.png",
+      "alt": "",
+      "visible": true
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "category": "language",
+      "image": "/image/skills/css.png",
+      "alt": "",
+      "visible": true
+    },
+    {
+      "id": "js",
+      "title": "JavaScript",
+      "category": "language",
+      "image": "/image/skills/js.png",
+      "alt": "",
+      "visible": true
+    },
+    {
+      "id": "php",
+      "title": "PHP",
+      "category": "language",
+      "image": "/image/skills/php.png",
+      "alt": "",
+      "visible": true
+    },
+    {
+      "id": "laravel",
+      "title": "Laravel",
+      "category": "framework",
+      "image": "/image/skills/laravel.png",
+      "alt": "",
+      "visible": true
+    },
+    {
+      "id": "react",
+      "title": "React JS",
+      "category": "framework",
+      "image": "/image/skills/react.png",
+      "alt": "",
+      "visible": true
+    },
+    {
+      "id": "bootstrap",
+      "title": "Bootstrap",
+      "category": "framework",
+      "image": "/image/skills/bootstrap.png",
+      "alt": "",
+      "visible": true
+    },
+    {
+      "id": "tailwind",
+      "title": "Tailwind",
+      "category": "framework",
+      "image": "/image/skills/tailwind.png",
+      "alt": "",
+      "visible": true
+    },
+    {
+      "id": "coreldraw",
+      "title": "CorelDraw X7",
+      "category": "design",
+      "image": "/image/skills/coreldraw.jpeg",
+      "alt": "",
+      "visible": true
+    },
+    {
+      "id": "photoshop",
+      "title": "Photoshop",
+      "category": "design",
+      "image": "/image/skills/photoshop.png",
+      "alt": "",
+      "visible": true
+    }
+  ],
+  "certificates": [
+    {
+      "id": "dicoding-dasar-ai",
+      "title": "Belajar Dasar AI",
+      "detail": "Dicoding",
+      "image": "/image/sertifikat/dicoding-dasar-ai.jpg",
+      "alt": "Belajar Dasar AI",
+      "url": "",
+      "visible": true
+    },
+    {
+      "id": "sertif-dasar-web",
+      "title": "Belajar Dasar Pemrograman Web",
+      "detail": "Dicoding",
+      "image": "/image/sertifikat/sertif-dasar-web.png",
+      "alt": "Belajar Dasar Pemrograman Web",
+      "url": "",
+      "visible": true
+    },
+    {
+      "id": "sertif-dasar-js",
+      "title": "Belajar Dasar Javascript",
+      "detail": "Dicoding",
+      "image": "/image/sertifikat/sertif-dasar-js.png",
+      "alt": "Belajar Dasar Javascript",
+      "url": "",
+      "visible": true
+    },
+    {
+      "id": "dicoding-frontend",
+      "title": "Front-end Web",
+      "detail": "Dicoding",
+      "image": "/image/sertifikat/dicoding-frontend.jpg",
+      "alt": "Front-end Web",
+      "url": "",
+      "visible": true
+    },
+    {
+      "id": "sertif-lks",
+      "title": "LKS Web Technologies",
+      "detail": "",
+      "image": "/image/sertifikat/sertif-lks.png",
+      "alt": "LKS Web Technologies",
+      "url": "",
+      "visible": true
+    },
+    {
+      "id": "okm",
+      "title": "Pelatihan OKM",
+      "detail": "",
+      "image": "/image/sertifikat/okm.jpg",
+      "alt": "Pelatihan OKM",
+      "url": "",
+      "visible": true
+    },
+    {
+      "id": "lsp-okm",
+      "title": "LSP OKM",
+      "detail": "",
+      "image": "/image/sertifikat/lsp-okm.jpg",
+      "alt": "LSP OKM",
+      "url": "",
+      "visible": true
+    },
+    {
+      "id": "lsp-junior-programmer",
+      "title": "LSP Junior Programmer",
+      "detail": "",
+      "image": "/image/sertifikat/lsp-junior-programmer.jpg",
+      "alt": "LSP Junior Programmer",
+      "url": "",
+      "visible": true
+    }
+  ],
+  "contacts": [
+    {
+      "id": "email",
+      "title": "Email",
+      "detail": "karuniaraharjo@gmail.com",
+      "url": "mailto:karuniaraharjo@gmail.com",
+      "visible": true
+    },
+    {
+      "id": "github",
+      "title": "GitHub",
+      "detail": "karuniaraharjo",
+      "url": "https://github.com/karuniaraharjo",
+      "visible": true
+    },
+    {
+      "id": "instagram",
+      "title": "Instagram",
+      "detail": "runz.jsx",
+      "url": "https://www.instagram.com/runz.jsx",
+      "visible": true
+    },
+    {
+      "id": "linkedin",
+      "title": "LinkedIn",
+      "detail": "Karunia Raharjo",
+      "url": "https://www.linkedin.com/in/karunia-raharjo-a56710254",
+      "visible": true
+    }
+  ]
+}
