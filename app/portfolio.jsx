@@ -37,17 +37,20 @@ export default function Portfolio({ document, resolveMedia, preview = false, lan
         <div className="project-copy">
           <h3>{item.title}</h3>
           <p>{item.description}</p>
-          {projectStoryFields.some((field) => item[field]?.trim()) && <dl className="project-story">
-            {projectStoryFields.filter((field) => item[field]?.trim()).map((field) => (
-              <div key={field}><dt>{labels[field]}</dt><dd>{item[field]}</dd></div>
-            ))}
-          </dl>}
           {item.detail && <ul className="tech">{item.detail.split(",").map((label, index) => <li key={index}>{label.trim()}</li>)}</ul>}
           <div className="project-links">
             <Link url={item.url}>{labels.demo} <ArrowUpRight size={16} /></Link>
             <Link url={item.secondaryUrl}>{labels.repository} <ArrowUpRight size={16} /></Link>
           </div>
         </div>
+        {projectStoryFields.some((field) => item[field]?.trim()) && <details className="project-case">
+          <summary>{labels.caseStudy}</summary>
+          <dl className="project-story">
+            {projectStoryFields.filter((field) => item[field]?.trim()).map((field) => (
+              <div key={field}><dt>{labels[field]}</dt><dd>{item[field]}</dd></div>
+            ))}
+          </dl>
+        </details>}
       </article>))}
     </ExpandableGrid>,
     about: () => <p className="bio">{profile.bio}</p>,
