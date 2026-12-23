@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight, Braces, BriefcaseBusiness, Camera, CodeXml, ExternalLink, GraduationCap, Mail } from "lucide-react";
 import { safeUrl } from "../lib/urls";
 import { publicLabels } from "../lib/translations";
+import ExpandableGrid from "./expandable-grid";
 
 const contactIcons = { email: Mail, github: CodeXml, instagram: Camera, linkedin: BriefcaseBusiness };
 
@@ -27,7 +28,7 @@ export default function Portfolio({ document, resolveMedia, preview = false, lan
   const image = (source, alt, className, eager) => <Image {...{ source, alt, className, eager, resolveMedia }} />;
 
   const render = {
-    projects: () => <div className="project-grid">{items("projects").map((item) => (
+    projects: () => <ExpandableGrid className="project-grid" id={id("projects-grid")} showMore={labels.showMore} showLess={labels.showLess}>{items("projects").map((item) => (
       <article className="project-card" key={item.id}>
         <div className="project-art">
           {safeUrl(item.image, true) ? image(item.image, item.alt) : <Braces size={70} strokeWidth={1} aria-hidden="true" />}
@@ -42,7 +43,7 @@ export default function Portfolio({ document, resolveMedia, preview = false, lan
           </div>
         </div>
       </article>))}
-    </div>,
+    </ExpandableGrid>,
     about: () => <p className="bio">{profile.bio}</p>,
     education: () => <div className="timeline">{items("education").map((item) => (
       <article key={item.id}>
@@ -58,7 +59,7 @@ export default function Portfolio({ document, resolveMedia, preview = false, lan
         </ul></div>;
       })}
     </div>,
-    certificates: () => <div className="certificate-grid">{items("certificates").map((item) => (
+    certificates: () => <ExpandableGrid className="certificate-grid" id={id("certificates-grid")} showMore={labels.showMore} showLess={labels.showLess}>{items("certificates").map((item) => (
       <article className="certificate" key={item.id}>
         {safeUrl(item.image, true) && <a className="certificate-cover" href={safeUrl(resolveMedia?.(item.image) ?? item.image, true)} aria-label={`${labels.openCertificate} ${item.title}`}>
           {image(item.image, item.alt || item.title)}<ExternalLink size={17} aria-hidden="true" />
@@ -67,7 +68,7 @@ export default function Portfolio({ document, resolveMedia, preview = false, lan
           <Link url={item.url}>{labels.verify} <ArrowUpRight size={14} /></Link>
         </div>
       </article>))}
-    </div>,
+    </ExpandableGrid>,
     contacts: () => <>
       {settings.contactIntro && <p className="contact-intro">{settings.contactIntro}</p>}
       <div className="contact-grid">{items("contacts").map((item) => {
