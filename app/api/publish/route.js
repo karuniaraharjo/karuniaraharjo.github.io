@@ -19,5 +19,6 @@ export async function POST(request) {
     return Response.json({ code: error.code }, { status });
   }
   revalidatePath("/");
+  revalidatePath("/en");
   return Response.json({ revision: data });
 }

@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import Portfolio from "../portfolio";
 import { makeClient, mediaBucket } from "../../lib/supabase";
 import { safeUrl } from "../../lib/urls";
+import { englishText, translateDocument, translatableFields } from "../../lib/translations";
 
 const tabs = {
   profile: "Profil", settings: "Pengaturan situs", sections: "Bagian halaman",
@@ -61,6 +62,7 @@ export default function Admin() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(false);
+  const [previewLanguage, setPreviewLanguage] = useState("id");
   const [signed, setSigned] = useState({});
   const [loadingDraft, setLoadingDraft] = useState(false);
   const [loadKey, setLoadKey] = useState(0);
@@ -293,11 +295,19 @@ export default function Admin() {
     </header>
     <div className="admin-actions">
       <button className="button" disabled={busy} onClick={() => setPreview(!preview)}>{preview ? "Kembali ke editor" : "Pratinjau draf"}</button>
+      {preview && <label className="preview-language">Bahasa pratinjau
+        <select value={previewLanguage} onChange={(event) => setPreviewLanguage(event.target.value)}>
+          <option value="id">Indonesia</option>
+          <option value="en">English</option>
+        </select>
+      </label>}
       <button className="button" disabled={busy} onClick={() => save(false)}>Simpan draf</button>
       <button className="button primary" disabled={busy} onClick={() => save(true)}>Publikasikan</button>
     </div>
     {status}
-    {preview ? <div className="preview"><Portfolio document={content} resolveMedia={resolveMedia} preview /></div> :
+    {preview ? <div className="preview">
+      <Portfolio document={translateDocument(content, previewLanguage)} language={previewLanguage} resolveMedia={resolveMedia} preview />
+    </div> :
       <div className="admin-layout">
         <nav aria-label="Modul admin">{Object.entries(tabs).map(([id, title]) => <button key={id} className="button" aria-current={tab === id ? "page" : undefined} onClick={() => setTab(id)}>{title}</button>)}</nav>
         <fieldset className="admin-editor" disabled={busy}>
@@ -310,8 +320,26 @@ export default function Admin() {
               {!sortableOnly && <button className="button icon-button" aria-label="Hapus entri" onClick={() => remove(item)}><Trash2 size={17} /></button>}
             </div>}
             {"visible" in item && <label className="visibility"><input type="checkbox" checked={item.visible} onChange={(event) => changeItem(index, (entry) => ({ ...entry, visible: event.target.checked }))} /> Tampilkan di halaman publik</label>}
-            {fields[tab].map((field) => <Field key={field[0]} field={field} value={item[field[0]]} categories={content.categories} upload={upload} resolveMedia={resolveMedia}
-              onChange={(value) => changeItem(index, (entry) => ({ ...entry, [field[0]]: value }))} />)}
+            {fields[tab].map((field) => {
+              const [key, label, type] = field;
+              const translate = translatableFields[tab].includes(key);
+              const translationProps = {
+                value: item.en?.[key] ?? "",
+                placeholder: englishText(tab, { ...item, en: {} }, key) || "Ikuti teks Indonesia",
+                onChange: (event) => {
+                  const value = event.target.value;
+                  changeItem(index, (entry) => ({ ...entry, en: { ...entry.en, [key]: value } }));
+                },
+              };
+              return <div key={key}>
+                <Field field={field} value={item[key]} categories={content.categories} upload={upload} resolveMedia={resolveMedia}
+                  onChange={(value) => changeItem(index, (entry) => ({ ...entry, [key]: value }))} />
+                {translate && <div className="admin-field admin-translation"><label>
+                  <span>{label} (English)</span>
+                  {type === "textarea" ? <textarea rows={3} {...translationProps} /> : <input type="text" maxLength={250} {...translationProps} />}
+                </label></div>}
+              </div>;
+            })}
           </div>)}
           {collection && !sortableOnly && <button className="button" onClick={() => changeContent((current) => ({
             ...current, [tab]: [...current[tab], { id: crypto.randomUUID(), title: "", ...(tab === "categories" ? {} : { visible: true }) }],

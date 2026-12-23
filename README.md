@@ -28,6 +28,8 @@ Impor repositori ke Vercel dengan preset Next.js dan Node.js 22. Isi dua variabe
 
 ## Kelola konten
 
+Halaman Indonesia tersedia di / dan halaman English di /en. Isi kolom English di /admin dan pilih bahasa di pratinjau. Terjemahan bawaan dipakai untuk konten awal yang masih sama. Jika konten baru atau sudah diubah dan terjemahannya kosong, halaman English menampilkan teks Indonesia. Urutan, gambar, visibilitas, dan tautan dipakai bersama.
+
 - Ubah konten di /admin. Simpan draf untuk menyimpan pekerjaan tanpa mengubah portfolio publik. Pratinjau mencakup perubahan yang belum disimpan.
 - Publikasikan untuk menerbitkan satu versi lengkap dan memperbarui cache beranda. Jika Supabase gagal saat revalidasi berkala, Next.js mempertahankan halaman statis terakhir yang berhasil dibuat. Gambar baru yang disimpan di Supabase tetap memerlukan akses Storage.
 - Urutan entri dan bagian di editor menentukan urutan publik. Perubahan bersamaan pada draf diperiksa berdasarkan revisi.

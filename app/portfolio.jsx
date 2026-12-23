@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight, Braces, BriefcaseBusiness, Camera, CodeXml, ExternalLink, GraduationCap, Mail } from "lucide-react";
 import { safeUrl } from "../lib/urls";
+import { publicLabels } from "../lib/translations";
 
 const contactIcons = { email: Mail, github: CodeXml, instagram: Camera, linkedin: BriefcaseBusiness };
 
@@ -13,8 +14,9 @@ function Link({ url, children, className }) {
   return href && <a href={href} className={className}>{children}</a>;
 }
 
-export default function Portfolio({ document, resolveMedia, preview = false }) {
+export default function Portfolio({ document, resolveMedia, preview = false, language = "id" }) {
   const { profile, settings } = document;
+  const labels = publicLabels[language];
   const items = (id) => (document[id] ?? []).filter((item) => item.visible);
   const sections = document.sections.filter(({ id, visible }) => {
     if (!visible) return false;
@@ -35,8 +37,8 @@ export default function Portfolio({ document, resolveMedia, preview = false }) {
           <p>{item.description}</p>
           {item.detail && <ul className="tech">{item.detail.split(",").map((label, index) => <li key={index}>{label.trim()}</li>)}</ul>}
           <div className="project-links">
-            <Link url={item.url}>Lihat demo <ArrowUpRight size={16} /></Link>
-            <Link url={item.secondaryUrl}>Repositori <ArrowUpRight size={16} /></Link>
+            <Link url={item.url}>{labels.demo} <ArrowUpRight size={16} /></Link>
+            <Link url={item.secondaryUrl}>{labels.repository} <ArrowUpRight size={16} /></Link>
           </div>
         </div>
       </article>))}
@@ -49,7 +51,7 @@ export default function Portfolio({ document, resolveMedia, preview = false }) {
       </article>))}
     </div>,
     skills: () => <div className="skill-groups">
-      {[...document.categories, { id: "", title: "Lainnya" }].map((category) => {
+      {[...document.categories, { id: "", title: labels.otherSkills }].map((category) => {
         const skills = items("skills").filter((item) => (item.category || "") === category.id);
         return skills.length > 0 && <div key={category.id}><h3>{category.title}</h3><ul className="skill-list">
           {skills.map((item) => <li key={item.id}>{image(item.image, item.alt)}{item.title}</li>)}
@@ -58,11 +60,11 @@ export default function Portfolio({ document, resolveMedia, preview = false }) {
     </div>,
     certificates: () => <div className="certificate-grid">{items("certificates").map((item) => (
       <article className="certificate" key={item.id}>
-        {safeUrl(item.image, true) && <a className="certificate-cover" href={safeUrl(resolveMedia?.(item.image) ?? item.image, true)} aria-label={`Buka gambar sertifikat ${item.title}`}>
+        {safeUrl(item.image, true) && <a className="certificate-cover" href={safeUrl(resolveMedia?.(item.image) ?? item.image, true)} aria-label={`${labels.openCertificate} ${item.title}`}>
           {image(item.image, item.alt || item.title)}<ExternalLink size={17} aria-hidden="true" />
         </a>}
         <div className="certificate-copy"><h3>{item.title}</h3>{item.detail && <p>{item.detail}</p>}
-          <Link url={item.url}>Verifikasi <ArrowUpRight size={14} /></Link>
+          <Link url={item.url}>{labels.verify} <ArrowUpRight size={14} /></Link>
         </div>
       </article>))}
     </div>,
@@ -79,11 +81,15 @@ export default function Portfolio({ document, resolveMedia, preview = false }) {
 
   return <div className="portfolio">
     <header className="site-header"><div className="container header-inner">
-      <a href={`#${id("beranda")}`} className="brand" aria-label={`Beranda ${profile.name}`}>{settings.brand}</a>
-      <nav aria-label="Navigasi utama">{sections.map((section) => <a key={section.id} href={`#${id(section.id)}`}>{section.title}</a>)}</nav>
+      <a href={`#${id("beranda")}`} className="brand" aria-label={`${labels.home} ${profile.name}`}>{settings.brand}</a>
+      <nav aria-label={labels.navigation}>{sections.map((section) => <a key={section.id} href={`#${id(section.id)}`}>{section.title}</a>)}</nav>
+      {!preview && <nav className="language-switch" aria-label={labels.language}>
+        <a href="/" hrefLang="id" lang="id" aria-current={language === "id" ? "page" : undefined}>Indonesia</a>
+        <a href="/en" hrefLang="en" lang="en" aria-current={language === "en" ? "page" : undefined}>English</a>
+      </nav>}
     </div></header>
     <main className="container" id={id("beranda")}>
-      <section className="hero" aria-label="Profil">
+      <section className="hero" aria-label={labels.profile}>
         <div className="hero-copy">
           <p className="role">{profile.role}</p>
           <h1>{profile.name}</h1>

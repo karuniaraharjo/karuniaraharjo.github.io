@@ -114,3 +114,16 @@ svg { flex-shrink: 0; }
   .admin-layout nav { flex-flow: row wrap; margin-bottom: 16px; }
   .admin-layout nav button { font-size: 13px; min-height: 36px; }
 }
+.site-header .language-switch {
+  flex: 0 0 auto;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.language-switch a { padding: 5px 8px; border-radius: 6px; }
+.language-switch a[aria-current="page"] { background: #234239; color: var(--accent); }
+.admin-translation { margin-top: 6px; padding-left: 12px; border-left: 2px solid var(--line); }
+.admin-translation span { color: var(--muted); font-size: .9rem; }
+.preview-language { display: flex; align-items: center; gap: 10px; }
+.preview-language select { padding: 7px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
