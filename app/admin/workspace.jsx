@@ -10,7 +10,7 @@ import { englishText, translateDocument, translatableFields } from "../../lib/tr
 const tabs = {
   profile: "Profil", settings: "Pengaturan situs", sections: "Bagian halaman",
   projects: "Proyek", education: "Pendidikan", categories: "Kategori skill",
-  skills: "Skill", certificates: "Sertifikat", contacts: "Kontak",
+  skills: "Skill", certificateCategories: "Kategori sertifikat", certificates: "Sertifikat", contacts: "Kontak",
 };
 const fields = {
   profile: [["name", "Nama", "required"], ["role", "Peran"], ["intro", "Ringkasan", "textarea"], ["bio", "Tentang", "textarea"], ["image", "Foto profil", "media"], ["alt", "Teks alternatif foto"], ["primaryLabel", "Label tombol proyek"], ["secondaryLabel", "Label tombol kontak"]],
@@ -20,7 +20,8 @@ const fields = {
   education: [["title", "Institusi", "required"], ["description", "Program"], ["detail", "Periode"]],
   categories: [["title", "Nama kategori", "required"]],
   skills: [["title", "Nama skill", "required"], ["category", "Kategori", "category"], ["image", "Ikon", "media"], ["alt", "Teks alternatif ikon"]],
-  certificates: [["title", "Judul sertifikat", "required"], ["detail", "Penerbit"], ["image", "Gambar sertifikat", "media"], ["alt", "Teks alternatif gambar"], ["url", "Tautan verifikasi", "link"]],
+  certificateCategories: [["title", "Nama kategori", "required"]],
+  certificates: [["title", "Judul sertifikat", "required"], ["category", "Kategori", "category"], ["detail", "Penerbit"], ["image", "Gambar sertifikat", "media"], ["alt", "Teks alternatif gambar"], ["url", "Tautan verifikasi", "link"]],
   contacts: [["title", "Label", "required"], ["detail", "Teks tautan"], ["url", "Alamat (https:// atau mailto:)", "requiredLink"], ["icon", "Ikon", "icon"]],
 };
 const extensions = { "image/jpeg": "jpeg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" };
@@ -90,7 +91,7 @@ export default function Admin() {
       }
       const result = await client.from("portfolio").select("content,revision").eq("stage", "draft").single();
       if (!active) return;
-      setDraft(result.data);
+      setDraft(result.data && { ...result.data, content: { certificateCategories: [], ...result.data.content } });
       if (result.error) setMessage("Draf tidak dapat dimuat. Periksa koneksi dan migrasi Supabase.");
       else {
         const { content } = result.data;
@@ -284,6 +285,7 @@ export default function Admin() {
     changeContent((current) => ({
       ...current,
       [tab]: current[tab].filter((entry) => entry.id !== item.id),
+      ...(tab === "certificateCategories" ? { certificates: current.certificates.map((cert) => cert.category === item.id ? { ...cert, category: "" } : cert) } : {}),
       ...(tab === "categories" ? { skills: current.skills.map((skill) => skill.category === item.id ? { ...skill, category: "" } : skill) } : {}),
     }));
   }
@@ -332,7 +334,7 @@ export default function Admin() {
                 },
               };
               return <div key={key}>
-                <Field field={field} value={item[key]} categories={content.categories} upload={upload} resolveMedia={resolveMedia}
+                <Field field={field} value={item[key]} categories={tab === "certificates" ? content.certificateCategories : content.categories} upload={upload} resolveMedia={resolveMedia}
                   onChange={(value) => changeItem(index, (entry) => ({ ...entry, [key]: value }))} />
                 {translate && <div className="admin-field admin-translation"><label>
                   <span>{label} (English)</span>
@@ -342,7 +344,7 @@ export default function Admin() {
             })}
           </div>)}
           {collection && !sortableOnly && <button className="button" onClick={() => changeContent((current) => ({
-            ...current, [tab]: [...current[tab], { id: crypto.randomUUID(), title: "", ...(tab === "categories" ? {} : { visible: true }) }],
+            ...current, [tab]: [...current[tab], { id: crypto.randomUUID(), title: "", ...(tab.endsWith("ategories") ? {} : { visible: true }) }],
           }))}><Plus size={17} /> Tambah entri</button>}
         </fieldset>
       </div>}

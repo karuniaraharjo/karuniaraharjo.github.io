@@ -68,16 +68,25 @@ export default function Portfolio({ document, resolveMedia, preview = false, lan
         </ul></div>;
       })}
     </div>,
-    certificates: () => <ExpandableGrid className="certificate-grid" id={id("certificates-grid")} showMore={labels.showMore} showLess={labels.showLess}>{items("certificates").map((item) => (
-      <article className="certificate" key={item.id}>
-        {safeUrl(item.image, true) && <a className="certificate-cover" href={safeUrl(resolveMedia?.(item.image) ?? item.image, true)} aria-label={`${labels.openCertificate} ${item.title}`}>
-          {image(item.image, item.alt || item.title)}<ExternalLink size={17} aria-hidden="true" />
-        </a>}
-        <div className="certificate-copy"><h3>{item.title}</h3>{item.detail && <p>{item.detail}</p>}
-          <Link url={item.url}>{labels.verify} <ArrowUpRight size={14} /></Link>
-        </div>
-      </article>))}
-    </ExpandableGrid>,
+    certificates: () => <div className="skill-groups">
+      {[...(document.certificateCategories ?? []), { id: "", title: labels.otherSkills }].map((category) => {
+        const entries = items("certificates").filter((item) => (item.category || "") === category.id);
+        return entries.length > 0 && <div key={category.id}>
+          <h3>{category.title}</h3>
+          <ExpandableGrid className="certificate-grid" id={id("certificates-" + (category.id || "other"))} showMore={labels.showMore} showLess={labels.showLess}>
+            {entries.map((item) => (
+              <article className="certificate" key={item.id}>
+                {safeUrl(item.image, true) && <a className="certificate-cover" href={safeUrl(resolveMedia?.(item.image) ?? item.image, true)} aria-label={`${labels.openCertificate} ${item.title}`}>
+                  {image(item.image, item.alt || item.title)}<ExternalLink size={17} aria-hidden="true" />
+                </a>}
+                <div className="certificate-copy"><h3>{item.title}</h3>{item.detail && <p>{item.detail}</p>}
+                  <Link url={item.url}>{labels.verify} <ArrowUpRight size={14} /></Link>
+                </div>
+              </article>))}
+          </ExpandableGrid>
+        </div>;
+      })}
+    </div>,
     contacts: () => <>
       {settings.contactIntro && <p className="contact-intro">{settings.contactIntro}</p>}
       <div className="contact-grid">{items("contacts").map((item) => {
